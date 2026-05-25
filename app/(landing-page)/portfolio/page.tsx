@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from "react";
+import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { images } from "@/app/utils/Photoshoots";
 
@@ -39,10 +40,12 @@ const PortfolioGallery = ({ initialIndex = 0 }: { initialIndex?: number }) => {
       <div className="flex w-full lg:gap-4 gap-2">
         {/* Left Image */}
         <div className="relative w-full md:w-1/2 h-[300px] md:h-[600px] lg:h-[800px] overflow-hidden group">
-          <img
+          <Image
             src={images[currentIndex].left.src}
             alt={images[currentIndex].left.alt}
-            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover transition-transform duration-300 group-hover:scale-105"
             style={{ objectPosition: "center" }}
           />
           <div className="absolute bottom-4 left-4 bg-black/50 text-white px-2 py-1 rounded">
@@ -52,10 +55,12 @@ const PortfolioGallery = ({ initialIndex = 0 }: { initialIndex?: number }) => {
 
         {/* Right Image */}
         <div className="relative w-full md:w-1/2 h-[300px] md:h-[600px] lg:h-[800px] overflow-hidden group">
-          <img
+          <Image
             src={images[currentIndex].right.src}
             alt={images[currentIndex].right.alt}
-            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover transition-transform duration-300 group-hover:scale-105"
             style={{ objectPosition: "center" }}
           />
           <div className="absolute bottom-4 left-4 bg-black/50 text-white px-2 py-1 rounded">

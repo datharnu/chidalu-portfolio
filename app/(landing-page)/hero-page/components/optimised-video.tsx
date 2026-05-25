@@ -36,13 +36,14 @@ const OptimizedVideo: React.FC<OptimizedVideoProps> = ({
       options
     );
 
-    if (videoRef.current) {
-      observer.observe(videoRef.current);
+    const video = videoRef.current;
+    if (video) {
+      observer.observe(video);
     }
 
     return () => {
-      if (videoRef.current) {
-        observer.unobserve(videoRef.current);
+      if (video) {
+        observer.unobserve(video);
       }
     };
   }, []);
@@ -68,7 +69,7 @@ const OptimizedVideo: React.FC<OptimizedVideoProps> = ({
         poster={posterImage}
         className={className}
       >
-        <source src={isVisible ? src : ""} type="video/mp4" />
+        {isVisible && <source src={src} type="video/mp4" />}
         Your browser does not support the video tag.
       </video>
     </div>
